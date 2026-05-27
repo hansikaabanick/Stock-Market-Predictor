@@ -157,6 +157,8 @@ st.divider()
 data = yf.download(stock, start="2020-01-01")
 
 data.reset_index(inplace=True)
+# Fix column names
+apple.columns = [col[0] if isinstance(col, tuple) else col for col in apple.columns]
 
 # ---------------- FIX MULTI INDEX ----------------
 if isinstance(data.columns, pd.MultiIndex):
